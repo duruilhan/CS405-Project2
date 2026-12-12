@@ -90,7 +90,7 @@ The camera system is in a separate file. Cubic Bezier curves are evaluated using
 |---|---|---|
 | `assets/worldmap.jpg` | NASA Blue Marble provided in Week 9 under `race/textures/` | Public domain according to the Week 9 `race/README.txt` |
 | Three.js r187 and bundled add-ons | Week 9 `race/vendor/` | MIT, see `vendor/LICENSE-three.txt` |
-| Ship, asteroids, lasers and explosion particles | Geometry generated in `src/main.js` |
+| Ship, asteroids, lasers and explosion particles | Geometry generated in `src/main.js` | Project-generated geometry |
 | Ship panels, asteroid colour and bump maps, engine and sky textures | Generated in `src/textures.js` | No external texture downloads |
 
 I used the Week 9 race game as a reference, particularly Step 5 for spherical UV mapping and seam-aware gradients and Step 9 for the bloom pipeline. The project also uses the same local-server approach and bundled Three.js files. No external game engine, physics engine or camera-control add-on is used.
