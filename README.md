@@ -39,7 +39,7 @@ Then open http://localhost:8405/ in a recent version of Edge or Chrome. A local 
 | G | Enter / exit God mode |
 | R | Restart the game |
 
-In God mode, the game stops updating but the scene is still rendered. Drag the mouse to look around, use W/A/S/D to move and Q/E to move down/up and Shift to move faster. Press G again to return to the game camera. Gameplay resumes after the return animation.
+The game stops updating but the scene is still rendered in God mode. Drag the mouse to look around, use W/A/S/D to move and Q/E to move down/up and Shift to move faster. Press G again to return to the game camera. Gameplay resumes after the return animation.
 
 ## Graphics techniques
 
@@ -65,13 +65,13 @@ All JavaScript files mentioned in the table are in the `src/` folder.
 
 ## Gameplay and implementation notes
 
-I kept the gameplay relatively simple so the main focus would be the graphics techniques. The ship travels along the negative Z axis towards Earth. Its speed is limited to between 3.2 and 8.5 units per second so it cannot stop during the mission. At the default speed, the journey takes about 107 seconds excluding the intro.
+I kept the gameplay relatively simple so the main focus would be the graphics techniques. The ship travels along the negative Z axis towards Earth. Its speed is limited to between 3.2 and 8.5 units per second so it cannot stop during the mission. The journey takes about 107 seconds excluding the intro at the default speed.
 
 Movement is based on delta time rather than a fixed distance per frame. The animation loop divides longer frame intervals into smaller simulation steps with a maximum elapsed interval of 0.25 seconds. Gameplay time stops while rendering continues when the game is paused or in God mode.
 
 `updateCollisions` compares the distance between bounding sphere centres with the sum of their radii for ship collisions. A collision costs one life and gives the player two seconds of invulnerability. `segmentSphereCollision` checks the segment travelled during an update instead of just checking the laser's current position for lasers. This reduces the chance of a fast laser passing through an asteroid without hitting it. `updateLasers` selects the earliest hit along the segment.
 
-The camera system is in a separate file. Cubic Bezier curves are evaluated using the Bernstein form. The intro has two segments with matching derivatives at their joint. The chase camera and view transitions use velocity-based control points, some velocities are estimated from consecutive frames so continuity during moving-frame transitions is approximate.
+The camera system is in a separate file. Cubic Bezier curves are evaluated using the Bernstein form. The intro has two segments with matching derivatives at their joint. The chase camera and view transitions use velocity-based control points and some velocities are estimated from consecutive frames so continuity during moving-frame transitions is approximate.
 
 ## Project structure
 
