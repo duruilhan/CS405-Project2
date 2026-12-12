@@ -97,4 +97,4 @@ I used the Week 9 race game as a reference, particularly Step 5 for spherical UV
 
 ## AI use
 
-I used AI assistance during development, mainly for planning the game, troubleshooting, and understanding graphics concepts.
+I used AI assistance mainly for planning the game, troubleshooting, and understanding graphics concepts.
